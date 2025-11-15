@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Home Page{% endblock title %}
+
+{% block page_content %}
+<main class = "container mt-3 mb-5">
+    {% comment %} featued news {% endcomment %}
+    <div class = "row my-3">
+        {% comment %} Left first news newly {% endcomment %}
+        <div class = "col-md-7">
+            <div class = "card mb-3">
+                <img src="{{first_news.image.url}}" alt="{{first_news.title}}" class = "card-img-top">
+                <div class= "card-body">
+                    <h5 class = "card-title">{{first_news.title}}</h5>
+                    <hr>
+                    <p class = "card-text"><a href="{% url "news_detail" first_news.id %}" class="btn btn-sm btn-primary">Read Full</a></p>
+                </div>
+            </div>
+        </div>
+        {% comment %} Right  Three news newly{% endcomment %}
+        <div class="col-md-5" style="max-height: 450px; overfolw: auto;">
+            {% comment %} News Box {% endcomment %}
+            {% for news in three_news %}
+            <div class="card">
+                <div class = "row no-gutters">
+                    <div class="col-md-4">
+                        <img src="{{news.image.url}}" alt="" class="card-img">
+                    </div>
+                    <div class = "col-md-8">
+                        <div class = "card-body">
+                            <h5 class="card-title">{{news.title}}</h5>
+                            <p class = "card-text"><a href="{% url "news_detail" news.id %}" class="btn btn-sm btn-primary">Read Full</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% comment %} Category wise news {% endcomment %}
+    {% for cat in categories %}
+    <h3 class="border-bottom pb-1">{{cat.title}}<a href="{% url "category_all_news" cat.id %}" class="float-right btn btn-sm btn-dark my-2 ms-5 ">
+        In this Category
+    </a></h3>
+    <div class = "row my-4">
+        {% comment %} News Box {% endcomment %}
+        {% if cat.news.all %}
+            {% for news in cat.news.all %}
+                {% if forloop.counter < 5 %}
+                        <div class = "col-md-3">
+                            <div class = "card mb-3 shadow">
+                                <img src="{{news.image.url}}" alt="" class="card-img-top">
+                                <div class = "card-body">
+                                    <h5 class="card-title">{{news.title}}</h5>
+                                    <hr>
+                                    <p class = "card-text"><a href="{% url "news_detail" news.id %}" class="btn btn-sm btn-primary">Read Full</a></p>
+                                </div>
+                            </div>
+                        </div>
+                {% endif %}
+            {% endfor %}
+        {% else %}
+            <div class="container"><p><b>No News added yet!</b></p></div>
+        {% endif %}
+    </div>
+    {% endfor %}
+</main> 
+{% endblock page_content %}
+

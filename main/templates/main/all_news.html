@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block page_title %}All News{% endblock page_title %}
+
+{% block page_content %}
+
+<main class = "container mt-3 mb-5">
+    <h3 class = "border-bottom pb-1 my-4">All News</h3>
+    {% comment %} News Box {% endcomment %}
+    {% if all_news %}
+        {% for news in all_news %}
+            <div class = "card mb-4 shadow">
+                <div class = "row no-gutters">
+                    <div class="col-md-4">
+                        <img src="{{news.image.url}}" alt="" class="card-img">
+                    </div>
+                    <div class = "col-md-8">
+                        <div class = "card-body">
+                            <h5 class="card-title">{{news.title}}</h5>
+                            <p class = "card-text">{{news.title|truncatewords:10}}</p>
+                            <p class = "card-text"><a href="{% url "news_detail" news.id %}" class="btn btn-sm btn-primary">Read Full</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+            <div class="container"><p><b>No news added yet!</b></p></div>
+    {% endif %}
+</main>
+{% endblock page_content %}

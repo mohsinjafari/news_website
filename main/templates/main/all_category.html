@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}All Categories{% endblock title %}
+
+{% block page_content %}
+<main class = "container mt-3 mb-5">
+    <h3 class="border-bottom pb-1 my-4">All Categories</h3>
+    <div class="row">
+    {% comment %} category Box {% endcomment %}
+    {% if categories %}
+        {% for cat in categories %}
+            <div class="col-md-4">
+                <div class = "card mb-3 shadow">
+                    <img src="{{cat.image.url}}" alt="" class="card-img-top">
+                    
+                    <div class = "card-body">
+                        <h5 class="card-title">{{cat.title}}</h5>
+                        <p class = "card-text"><a href="{% url "category_all_news" cat.id %}" class="btn btn-sm btn-primary">All News</a></p>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+            <div class="container"><p>No Categories Yet!</p></div>
+    {% endif %}
+    </div>
+</main>
+{% endblock page_content %}
